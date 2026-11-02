@@ -21,6 +21,7 @@
 - Watermark: keyless/free shown; paid hidden
 - Positioning: WebView = quick test; SDK = production (performance, preload, offline)
 - Billing: 1 tracking call = 1 open session (WebView page load or SDK camera_start), not 1 exercise. Chain exercises with postMessage {type:"set_exercise", exercise} on the open iframe, or startExercise again with the SDK camera open. New iframe URL, closed iframe/camera, stop()+start() = new call
+- Quotas: Free 200 calls/month, strict (429 → quota_exceeded, WebView 402). Developer 1 000/month and Business 100k / 500k / 1M per 12-month period are soft: calls above the quota go through, are counted as extra calls, and within 14 days the client upgrades or pays €0.01 excl. VAT per extra call. quota_exceeded on a paid plan only after Movelytics switched the account to a strict limit. https://docs.posetracker.com/reference/features-plans#quotas-and-what-happens-above-them
 
 ## Docs (this site)
 

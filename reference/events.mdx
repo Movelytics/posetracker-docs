@@ -98,7 +98,7 @@ Camera boot sequence (classic messages): `accessing webcam` → `loading pose mo
 | `code` | Typical cause |
 |---|---|
 | `invalid_token` | Bad/revoked token, or developer features without a token |
-| `quota_exceeded` | Plan quota |
+| `quota_exceeded` | Quota used up on Free, or on an account switched to a strict limit (HTTP `429`). Paid plans above their quota keep working — see [Features & plans](/reference/features-plans#quotas-and-what-happens-above-them) |
 | `network` / `network_required` | Handshake or required download failed |
 | `offline_metered` | API key present but camera_start metering needs network — keypoints-only continues |
 | `free_plan_feature_blocked` | Free plan + angles / recommendations / progression / keypoints+exercise |

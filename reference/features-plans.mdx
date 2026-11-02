@@ -27,6 +27,19 @@ One call = one open session, not one exercise. This is how metering already work
 
 On each switch, placement, the countdown and the counter restart for the new exercise; camera and model stay loaded. Example: squat then plank then lunge in the same open iframe (or the same SDK camera) = **1 call**. Close the iframe after squat, open it again for plank = **2 calls**.
 
+## Quotas and what happens above them
+
+| Plan | Included tracking calls | Above the included calls |
+|---|---|---|
+| Free | 200 / month | **Strict**: `configure` and `track` answer `429` → `quota_exceeded`; the WebView page answers `402`. Back on the 1st of the next month or after an upgrade. |
+| Developer | 1,000 / month | **Soft**: calls go through, nothing changes for end users. Each extra call is counted for the calendar month. |
+| Business 100k / 500k / 1M | 100,000 / 500,000 / 1,000,000 per 12-month period (no monthly cap) | **Soft**, same as Developer. The period starts the day the plan is linked to the account. |
+| Managed unlimited offers | No quota | Calls are counted, never refused, no extra call. |
+
+Soft limit, in practice: at the first extra call you receive an email and the account dashboard shows the number of extra calls this month. Within 14 days we agree together either on a higher plan (extra calls covered by the new quota) or on keeping your plan and paying the extra calls, invoiced at the end of the month at €0.01 excl. VAT per call unless another price was agreed in writing. Without an agreement in 14 days, Movelytics may switch the account to a strict limit: it then behaves like Free above the quota (`quota_exceeded`). See the [Terms of Use](https://www.posetracker.com/terms-of-use).
+
+`plan.remainingCalls` in the handshake is informative (calls left in the current month, or in the 12-month period on Business). The SDKs never stop on that number: they only raise `quota_exceeded` on an HTTP `429`, so a soft-limited account above its quota keeps working and reads `remainingCalls: 0`.
+
 ## Feature flags
 
 Set on the provider:
@@ -137,7 +150,7 @@ To remove it on a build that would otherwise show it, set `showWatermark={false}
 | Free + developer features | `free_plan_feature_blocked` |
 | Unsupported `features` keys (use `options.model` for BlazePose) | `feature_not_supported` |
 | Offline + key at camera start | `offline_metered` |
-| Quota | `quota_exceeded` |
+| Quota used up on Free, or on an account switched to a strict limit (HTTP `429`). Paid plans above their quota keep working — see [Quotas](#quotas-and-what-happens-above-them) | `quota_exceeded` |
 | Revoked token | `invalid_token` (caches purged → keypoints-only) |
 
 ## Related
@@ -148,5 +161,5 @@ To remove it on a build that would otherwise show it, set `showWatermark={false}
 - [WebView query parameters](/webview/query-params)
 
 <Note>
-**For LLMs:** Same gating on WebView and SDK. BlazePose is `options.model`, not a features flag. `difficulty` is SDK-only. `reference=` is WebView-only. Overlay/timer params are WebView-only. One billed call = one open session: chain exercises with `set_exercise` (iframe) or repeated `startExercise` (SDK, camera still open); closing the iframe/camera or changing the URL starts a new call. https://docs.posetracker.com/reference/features-plans
+**For LLMs:** Same gating on WebView and SDK. BlazePose is `options.model`, not a features flag. `difficulty` is SDK-only. `reference=` is WebView-only. Overlay/timer params are WebView-only. One billed call = one open session: chain exercises with `set_exercise` (iframe) or repeated `startExercise` (SDK, camera still open); closing the iframe/camera or changing the URL starts a new call. Quotas: Free 200/month strict (`quota_exceeded`); Developer 1,000/month and Business 100k/500k/1M per 12-month period are soft — calls above the quota go through, are counted as extra calls, and within 14 days the client either upgrades or pays €0.01 excl. VAT per extra call; `quota_exceeded` on a paid plan only happens after Movelytics switched the account to a strict limit. https://docs.posetracker.com/reference/features-plans
 </Note>

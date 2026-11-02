@@ -111,7 +111,7 @@ SDK typed callbacks vs WebView classic type. Grades A≥90 B≥80 C≥70 D≥60 
 
 ## https://docs.posetracker.com/reference/features-plans
 
-No key: SDK keypoints free, no exercises. free plan: exercises yes, developer streams blocked. developer+: streams if flags on. Overlay/timer WebView-only. reference WebView-only.
+No key: SDK keypoints free, no exercises. free plan: exercises yes, developer streams blocked. developer+: streams if flags on. Overlay/timer WebView-only. reference WebView-only. Quotas: Free 200 calls/month strict (configure/track 429 → quota_exceeded, WebView page 402). Developer 1 000/month and Business 100k / 500k / 1M per 12-month period (no monthly cap) are soft: calls above the quota keep working for end users, each extra call is counted for the calendar month, the client is emailed at the first one, and within 14 days either upgrades (extra calls covered by the new quota) or keeps the plan and pays €0.01 excl. VAT per extra call at month end. Without agreement Movelytics may switch the account to a strict limit (then quota_exceeded like Free). Managed unlimited offers: counted, never refused, no extra call. plan.remainingCalls is informative only; SDKs stop only on HTTP 429.
 
 ---
 
