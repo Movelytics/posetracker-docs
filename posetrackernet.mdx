@@ -1,0 +1,70 @@
+---
+title: "PoseTrackerNet"
+description: "PoseTracker's own pose model: 39 keypoints (the 17 usual ones plus feet, neck, trunk and shoulder line). Optional, MoveNet stays the default."
+---
+
+PoseTrackerNet is PoseTracker's own pose model. It is **optional**: MoveNet remains the default everywhere, and nothing changes for an integration that does not ask for it.
+
+| | MoveNet (default) | PoseTrackerNet |
+|---|---|---|
+| Keypoints | 17 | **39**: the same 17, plus 22 more |
+| Needs an API key | no (keypoints are free) | **yes** (free plan included) |
+| Works offline | SDK offline package | not yet: loaded from the internet |
+| Variants | Lightning | `lite` (default), `full` |
+
+## Turn it on
+
+**WebView / iframe** — add one parameter to the tracking URL:
+
+```
+https://app.posetracker.com/pose_tracker/tracking?token=YOUR_API_KEY&poseEngine=posetrackernet
+```
+
+| Param | Default | Role |
+|---|---|---|
+| `poseEngine` | `tfjs` | `posetrackernet` selects the model |
+| `posetrackernetModel` | `lite` | `lite` or `full` (larger, a little more accurate, slower) |
+| `posetrackernetBackend` | `auto` | `auto` (GPU when the browser has WebGPU, else WebAssembly), `webgpu`, `wasm` |
+
+**SDKs** — `options.model = 'posetrackernet'` (or `'posetrackernet-full'`). An API key and an internet connection are required.
+
+## Keypoints
+
+The 17 usual keypoints come **first, with the same names, order and fields as with MoveNet**, so existing code that reads them keeps working. The 22 added keypoints follow:
+
+| Group | Names |
+|---|---|
+| Feet | `left_heel`, `right_heel`, `left_toe_inner`, `right_toe_inner` (big toe) |
+| Neck | `lower_neck_front`, `lower_neck_back`, `upper_neck_front`, `upper_neck_back` |
+| Trunk, front | `trunk_f1` … `trunk_f5`, from the neck down |
+| Trunk, back | `trunk_b1` … `trunk_b5`, from the neck down |
+| Shoulder line | `left_trapezius`, `right_trapezius` (towards the neck), `left_deltoid`, `right_deltoid` (towards the arm) |
+
+There are no hand or finger keypoints: the arm stops at the wrist.
+
+In the WebView `keypoints` message the list is: the 17 keypoints, `middle_hip`, `middle_shoulder` (as today), then the 22 added ones. Look keypoints up by `name`.
+
+## Skeleton
+
+With `skeleton=true` the page draws this model's own default skeleton: the usual lines plus the feet, the neck, the trunk (front and back) and the shoulder line, in the same colours. A [custom skeleton](/reference/features-plans) still takes priority, and `skeleton=false` hides it as with MoveNet.
+
+## Score
+
+A keypoint is shown and used only from a score of **0.7**. A keypoint that is not shown is sent with a score of `0`. Keypoints that cannot be right are also removed before they reach you: a keypoint outside the picture, the hidden wrist or ankle drawn on the visible one, a limb without the joint that carries it, a keypoint that appears for a frame.
+
+## Speed
+
+Measured by PoseTracker in November 2026 on a low-end Android phone (Samsung Galaxy A13), in Chrome, on the hosted page: about 12 poses per second with `lite`, against about 6 to 7 with the default model on the same page. On a laptop the page runs at the camera's rate (30 per second). Short runs on one phone: an order of magnitude, not a guarantee.
+
+## Licence
+
+PoseTrackerNet is available **only through the PoseTracker API, hosted page and SDKs**, to a PoseTracker account.
+
+- **Free account:** trying the model, building and testing your integration, non-commercial use.
+- **Commercial use** requires a paid plan, Developer or above.
+- The model may not be taken out of the API and SDKs, used outside them, redistributed, retrained, distilled into another model, or used in a competing SDK.
+- Credit it where your app credits its components: "Pose estimation by PoseTrackerNet — posetracker.com".
+
+<Note>
+**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|full`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). Scores are `0` under 0.7. Do not suggest it for offline use. Do not describe it as the default.
+</Note>

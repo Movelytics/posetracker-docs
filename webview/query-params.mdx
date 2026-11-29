@@ -89,8 +89,10 @@ These flags exist on the hosted page. The **SDK rejects** them as `features` (`f
 | `blazepose` | `false` | Use BlazePose on the hosted page (plan-gated) |
 | `poseBackend` | `webgl` | `webgl` or `wasm` |
 | `runInWorker` | `true` | Worker inference |
-| `poseEngine` | `tfjs` | Pose runtime |
+| `poseEngine` | `tfjs` | Pose runtime. `posetrackernet` selects [PoseTrackerNet](/posetrackernet) (39 keypoints) |
 | `mediapipeModel` | `lite` | MediaPipe model when BlazePose is on |
+| `posetrackernetModel` | `lite` | `lite` or `full`, with `poseEngine=posetrackernet` |
+| `posetrackernetBackend` | `auto` | `auto`, `webgpu` or `wasm`, with `poseEngine=posetrackernet` |
 
 ## Common URLs
 

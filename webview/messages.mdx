@@ -32,7 +32,7 @@ Live camera is `type: "initialization"` with `ready: true` and `message: "runnin
 
 | `type` | Key fields |
 |---|---|
-| `keypoints` | `data: [{ name, x, y, score }]` — 17 COCO joints, x/y normalized 0–1 |
+| `keypoints` | `data: [{ name, x, y, score }]` — 17 COCO joints, x/y normalized 0–1. With [PoseTrackerNet](/posetrackernet): the same 17 first, then 22 more |
 | `angles` | `data: { left_side, right_side }` — needs `angles=true` + paid plan |
 | `counter` | `current_count`, optional `form_score: { score, avg_score, grade }`, optional `reference_score` in reference mode, optional `analysis` on a [physical test](/reference/physical-tests) |
 | `form_score` | Convenience `{ score, avg_score, grade }`. Authoritative counted-rep grade is on `counter.form_score` |

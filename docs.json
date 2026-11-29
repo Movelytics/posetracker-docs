@@ -76,6 +76,7 @@
           "media-sources",
           "external-frames",
           "keypoints",
+          "posetrackernet",
           "api-key"
         ]
       },
