@@ -52,7 +52,13 @@ See also: [WebViewPoseView](/reference/webview-pose-view) · [Exercises](/refere
 | `tfjsCdnBase` | `string` | `https://cdn.jsdelivr.net/npm` | Mirror root for TF.js scripts. |
 | `tfjsVersion` | `string` | `'4.22.0'` | CDN version pin. |
 
-Offline has **no** `model` / `modelUrl` / CDN options — MoveNet + TF.js are bundled.
+Offline has **no** `modelUrl` / CDN options — MoveNet + TF.js are bundled.
+
+### PoseTrackerNet (offline, light and web)
+
+| Option | Value | Notes |
+|---|---|---|
+| `model` | `'posetrackernet'` (= lite), `'posetrackernet-lite'`, `'posetrackernet-full'` | [PoseTrackerNet](/posetrackernet): 39 keypoints, the 17 usual ones first. **Needs an API key and an internet connection** in every package, the offline one included (no offline mode yet). Without a key the SDK reports an error; it does not fall back to MoveNet. `getPoseModelInfo()` (React Native) / `getPoseModelLicense()` (web) return the licence notice to show. |
 
 ```tsx
 // Light
