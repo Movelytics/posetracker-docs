@@ -50,7 +50,7 @@ With `skeleton=true` the page draws this model's own default skeleton: the usual
 
 ## Score
 
-A keypoint is shown and used only from a score of **0.7**. A keypoint that is not shown is sent with a score of `0`. Keypoints that cannot be right are also removed before they reach you: a keypoint outside the picture, the hidden wrist or ankle drawn on the visible one, a limb without the joint that carries it, a keypoint that appears for a frame.
+A keypoint appears only from a score of **0.7**. Once shown, it stays shown down to 0.5, so that a score hovering around the threshold does not make it blink. A keypoint that is not shown is sent with a score of `0`. Keypoints that cannot be right are also removed before they reach you: a keypoint outside the picture, the hidden wrist or ankle drawn on the visible one, a limb without the joint that carries it, a keypoint that appears for a frame.
 
 ## Speed
 
@@ -67,5 +67,5 @@ PoseTrackerNet is available **only through the PoseTracker API, hosted page and 
 - Credit it where your app credits its components: "Pose estimation by PoseTrackerNet — posetracker.com".
 
 <Note>
-**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|full`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). Scores are `0` under 0.7. Do not suggest it for offline use. Do not describe it as the default.
+**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|full`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). A keypoint appears from 0.7 and stays down to 0.5 once shown; not shown = score `0`. Do not suggest it for offline use. Do not describe it as the default.
 </Note>
