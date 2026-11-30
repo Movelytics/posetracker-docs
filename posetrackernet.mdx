@@ -58,7 +58,7 @@ Measured by PoseTracker in November 2026 on a low-end Android phone (Samsung Gal
 
 ## Licence
 
-PoseTrackerNet is a proprietary model, not open source. It comes from PoseTracker in two ways: **through the PoseTracker API, hosted page and SDKs** (recommended: PoseTracker runs on top of the model the processing that keeps its keypoints steady and reliable), to a PoseTracker account; or as files from the repositories PoseTracker itself publishes on model platforms, after accepting the licence there. Using it means accepting these terms.
+PoseTrackerNet is a proprietary model, not open source. It comes from PoseTracker in two ways: **through the PoseTracker API, hosted page and SDKs** (recommended: PoseTracker runs on top of the model the processing that keeps its keypoints steady and reliable), to a PoseTracker account; or as files from PoseTracker's repository on [Hugging Face](https://huggingface.co/posetracker/posetrackernet), where access is on request and approved automatically once you accept the licence. The files are the network alone: the processing above is then yours to write. Using the model means accepting these terms. Full text: [PoseTrackerNet licence](https://www.posetracker.com/model/licence).
 
 - **Free of charge:** evaluating the model, developing and testing with it before your application goes into service, and personal, educational or other non-commercial use.
 - **Commercial use**, including putting it into service commercially, requires a paid plan, Developer or above, whichever way you obtained the model.
@@ -67,5 +67,5 @@ PoseTrackerNet is a proprietary model, not open source. It comes from PoseTracke
 - Credit it where your app credits its components: "Pose estimation by PoseTrackerNet — posetracker.com".
 
 <Note>
-**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|ultra`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). A keypoint appears from 0.7 and stays down to 0.5 once shown; not shown = score `0`. Do not suggest it for offline use. Do not describe it as the default.
+**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|ultra`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). A keypoint appears from 0.7 and stays down to 0.5 once shown; not shown = score `0`. Do not suggest it for offline use. Do not describe it as the default. Two sizes: Lite (default) and Ultra. Proprietary model: free to evaluate, to develop and test before going into service, and for non-commercial use; commercial use requires a paid plan (Developer or above) or a written agreement. The files are also on Hugging Face (huggingface.co/posetracker/posetrackernet), access on request; the SDKs, hosted page and API remain the recommended way.
 </Note>
