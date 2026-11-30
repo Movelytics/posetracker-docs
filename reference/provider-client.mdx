@@ -58,7 +58,7 @@ Offline has **no** `modelUrl` / CDN options — MoveNet + TF.js are bundled.
 
 | Option | Value | Notes |
 |---|---|---|
-| `model` | `'posetrackernet'` (= lite), `'posetrackernet-lite'`, `'posetrackernet-full'` | [PoseTrackerNet](/posetrackernet): 39 keypoints, the 17 usual ones first. **Needs an API key and an internet connection** in every package, the offline one included (no offline mode yet). Without a key the SDK reports an error; it does not fall back to MoveNet. `getPoseModelInfo()` (React Native) / `getPoseModelLicense()` (web) return the licence notice to show. |
+| `model` | `'posetrackernet'` (= lite), `'posetrackernet-lite'`, `'posetrackernet-ultra'` | [PoseTrackerNet](/posetrackernet): 39 keypoints, the 17 usual ones first. **Needs an API key and an internet connection** in every package, the offline one included (no offline mode yet). Without a key the SDK reports an error; it does not fall back to MoveNet. `getPoseModelInfo()` (React Native) / `getPoseModelLicense()` (web) return the licence notice to show. |
 
 ```tsx
 // Light

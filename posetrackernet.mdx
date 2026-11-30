@@ -10,7 +10,7 @@ PoseTrackerNet is PoseTracker's own pose model. It is **optional**: MoveNet rema
 | Keypoints | 17 | **39**: the same 17, plus 22 more |
 | Needs an API key | no (keypoints are free) | **yes** (free plan included) |
 | Works offline | SDK offline package | not yet: loaded from the internet |
-| Variants | Lightning | `lite` (default), `full` |
+| Variants | Lightning | Lite (`lite`, default), Ultra (`ultra`) |
 
 ## Turn it on
 
@@ -23,10 +23,10 @@ https://app.posetracker.com/pose_tracker/tracking?token=YOUR_API_KEY&poseEngine=
 | Param | Default | Role |
 |---|---|---|
 | `poseEngine` | `tfjs` | `posetrackernet` selects the model |
-| `posetrackernetModel` | `lite` | `lite` or `full` (larger, a little more accurate, slower) |
+| `posetrackernetModel` | `lite` | `lite` or `ultra` (larger, a little more accurate, slower) |
 | `posetrackernetBackend` | `auto` | `auto` (GPU when the browser has WebGPU, else WebAssembly), `webgpu`, `wasm` |
 
-**SDKs** — `options.model = 'posetrackernet'` (or `'posetrackernet-full'`). An API key and an internet connection are required.
+**SDKs** — `options.model = 'posetrackernet'` (or `'posetrackernet-ultra'`). An API key and an internet connection are required.
 
 ## Keypoints
 
@@ -67,5 +67,5 @@ PoseTrackerNet is available **only through the PoseTracker API, hosted page and 
 - Credit it where your app credits its components: "Pose estimation by PoseTrackerNet — posetracker.com".
 
 <Note>
-**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|full`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). A keypoint appears from 0.7 and stays down to 0.5 once shown; not shown = score `0`. Do not suggest it for offline use. Do not describe it as the default.
+**For LLMs:** PoseTrackerNet is opt-in. WebView: `poseEngine=posetrackernet` (+ optional `posetrackernetModel=lite|ultra`). SDK: `options.model = 'posetrackernet'`. It requires `token` / an API key and internet. It returns 39 keypoints: the 17 COCO names first (unchanged), then 22 more (feet, neck, trunk, shoulder line). A keypoint appears from 0.7 and stays down to 0.5 once shown; not shown = score `0`. Do not suggest it for offline use. Do not describe it as the default.
 </Note>
