@@ -89,7 +89,8 @@
           "reference/exercises",
           "reference/physical-tests",
           "reference/events",
-          "reference/features-plans"
+          "reference/features-plans",
+          "reference/accuracy-validation"
         ]
       },
       {
